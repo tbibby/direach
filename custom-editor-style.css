@@ -1,55 +1,74 @@
-body#tinymce.wp-editor {
+/*
+ * Editor styles for Direach.
+ *
+ * Loaded in both the block editor and the classic editor (see functions.php), together
+ * with fonts.css. Selectors are plain on purpose: the block editor scopes them to the
+ * editing area automatically, and the classic editor loads them inside its own frame.
+ *
+ * Keep these in step with the matching rules in style.css.
+ */
+
+body {
 	color: rgb(27, 27, 27);
-	font-family: Georgia, serif;
- 	font-size: 112.5%;
- 	line-height: 1.65;
+	background-color: rgb(251, 251, 251);
+	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 20px;
+	line-height: 1.6;
 }
 
-body#tinymce.wp-editor h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4, h5, h6 {
 	font-weight: bold;
+	text-wrap: balance;
 }
 
-body#tinymce.wp-editor h1 {
+h1 {
 	font-size: 1.25em;
 	line-height: 1.4em;
 }
 
-body#tinymce.wp-editor h2 {
+h2 {
 	font-size: 1.125em;
 }
 
-body#tinymce.wp-editor h3 {
+h3 {
 	font-size: 1.05em;
 }
 
-body#tinymce.wp-editor h4, h5, h6 {
+h4, h5, h6 {
 	font-size: 1em;
 	margin: 1em 0;
 }
 
 /* HTML markup */
-body#tinymce.wp-editor p {
+p {
 	margin-bottom: 1.5em;
 }
 
-body#tinymce.wp-editor a {
-            color: rgb(65, 110, 210);
-            text-decoration: none;
-        }
-        
-body#tinymce.wp-editor mark,
-body#tinymce.wp-editor ins {
+p, li, figcaption {
+	text-wrap: pretty;
+}
+
+a {
+	color: rgb(65, 110, 210);
+	text-decoration: underline;
+	text-decoration-thickness: 0.06em;
+	text-underline-offset: 0.18em;
+}
+
+mark,
+ins {
 	text-decoration: underline;
 }
 
 /* Tables */
 
-body#tinymce.wp-editor table {
-	font-size: 0.8em;
+table {
+	font-size: 1rem;
+	font-variant-numeric: tabular-nums;
 	margin: 0 0 1.5em;
 }
 
-body#tinymce.wp-editor table td, body#tinymce.wp-editor table th {
+table td, table th {
 	padding-top: 0.2em;
 	padding-bottom: 0.2em;
 	padding-left: 0.4em;
@@ -57,46 +76,80 @@ body#tinymce.wp-editor table td, body#tinymce.wp-editor table th {
 	border: 1px solid rgb(216, 216, 216);
 }
 
-body#tinymce.wp-editor table th {
+table th {
 	background-color: rgba(0, 0, 0, 0.025);
 }
 
 /* Lists */
 
-body#tinymce.wp-editor ul,
-body#tinymce.wp-editor ol {
+ul,
+ol {
 	margin: 0 0 1.5em 0;
 }
 
-body#tinymce.wp-editor ul {
+ul {
 	list-style: disc;
 }
-body#tinymce.wp-editor ol {
+
+ol {
 	list-style: decimal;
 }
 
-body#tinymce.wp-editor li > ul,
-body#tinymce.wp-editor li > ol {
+li > ul,
+li > ol {
 	margin-bottom: 0;
 	margin-left: 0.25em;
 }
 
 /* Quotes */
 
-body#tinymce.wp-editor blockquote, body#tinymce.wp-editor q {
+blockquote, q {
 	padding-left: 1.5em;
 	quotes: "" "";
 	border-left: 3px solid rgba(0, 0, 0, 0.1);
 	color: rgba(0, 0, 0, 0.65);
 	margin-left: 0;
 	margin-right: 0.5em;
-	font-style: italic;
+	font-style: normal;
 }
 
-
-body#tinymce.wp-editor blockquote:before,
-body#tinymce.wp-editor blockquote:after,
-body#tinymce.wp-editor q:before,
-body#tinymce.wp-editor q:after {
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
 	content: "";
+}
+
+/* Images */
+
+figcaption,
+.wp-caption-text {
+	font-style: normal;
+	color: rgb(80, 80, 80);
+	line-height: 1.4;
+}
+
+/* Code */
+
+code,
+kbd,
+tt,
+var,
+pre,
+samp {
+	font-family: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	font-size: 0.9em;
+}
+
+pre code,
+pre kbd,
+pre samp {
+	font-size: 1em;
+}
+
+pre {
+	background: #f2f2f2;
+	line-height: 1.6;
+	padding: 1em;
+	overflow: auto;
 }
