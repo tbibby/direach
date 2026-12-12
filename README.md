@@ -19,3 +19,6 @@ Blog post: http://thomas.bibby.ie/announcing-direach-a-new-wordpress-theme-aimed
 - Captions, quotes and widget dates are upright rather than italic.
 - On phones, text no longer wraps around left- or right-aligned images.
 - The block editor uses the same fonts and styles as the site.
+- Dark mode, following the reader's system setting.
+- A `theme.json` declares the fonts (WordPress loads them on the site and in the editor),
+  a colour palette, and editor font sizes that start at 16px. Requires WordPress 6.6 or later.

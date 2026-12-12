@@ -1,8 +1,8 @@
 /*
  * Editor styles for Direach.
  *
- * Loaded in both the block editor and the classic editor (see functions.php), together
- * with fonts.css. Selectors are plain on purpose: the block editor scopes them to the
+ * Loaded in both the block editor and the classic editor (see functions.php). The fonts
+ * come from theme.json. Selectors are plain on purpose: the block editor scopes them to the
  * editing area automatically, and the classic editor loads them inside its own frame.
  *
  * Keep these in step with the matching rules in style.css.
@@ -14,6 +14,8 @@ body {
 	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
 	font-size: 20px;
 	line-height: 1.6;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
 }
 
 h1, h2, h3, h4, h5, h6 {

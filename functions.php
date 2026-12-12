@@ -127,9 +127,9 @@ function direach_scripts() {
 
 	// load the normalise stylesheet first
 	wp_enqueue_style( 'normalise', get_template_directory_uri() . '/normalise.css', array(), $direach_version );
-	// self-hosted Atkinson Hyperlegible fonts
-	wp_enqueue_style( 'direach-fonts', get_template_directory_uri() . '/fonts.css', array(), $direach_version );
-	wp_enqueue_style( 'direach-style', get_stylesheet_uri(), array( 'normalise', 'direach-fonts' ), $direach_version );
+	// The Atkinson Hyperlegible fonts are declared in theme.json, and WordPress prints
+	// their @font-face rules itself, on the site and in the editor.
+	wp_enqueue_style( 'direach-style', get_stylesheet_uri(), array( 'normalise' ), $direach_version );
 //remove javascript
 	//wp_enqueue_script( 'direach-navigation', get_template_directory_uri() . '/js/navigation.js', array(), '20151215', true );
 
@@ -185,6 +185,7 @@ function direach_theme_add_editor_styles() {
 	// Apply the editor stylesheet in the block editor as well as the classic editor,
 	// so posts look the same while you write them as they do on the site.
 	add_theme_support( 'editor-styles' );
-	add_editor_style( array( 'fonts.css', 'custom-editor-style.css' ) );
+	// (the fonts themselves come from theme.json)
+	add_editor_style( 'custom-editor-style.css' );
 }
 add_action( 'after_setup_theme', 'direach_theme_add_editor_styles' );

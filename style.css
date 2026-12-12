@@ -7,6 +7,8 @@ Description: A minimalist theme focused on readability, inspired by the Reader m
 Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Requires at least: 6.6
+Requires PHP: 7.4
 Text Domain: direach
 Tags: one-column
 
@@ -22,6 +24,25 @@ of normalise.css
 
 */
 
+/* Colours. Dark mode (at the end of this file) works by changing these. */
+:root {
+	color-scheme: light dark;
+	--direach-text: rgb(27, 27, 27);
+	--direach-text-muted: rgb(90, 90, 90);
+	--direach-caption: rgb(80, 80, 80);
+	--direach-page: rgb(251, 251, 251);
+	--direach-surround: rgb(230, 230, 230);
+	--direach-shadow: rgba(0, 0, 0, 0.4);
+	--direach-link: rgb(65, 110, 210);
+	--direach-link-visited: purple;
+	--direach-link-hover: midnightblue;
+	--direach-border: rgb(216, 216, 216);
+	--direach-quote-border: rgba(0, 0, 0, 0.1);
+	--direach-quote-text: rgba(0, 0, 0, 0.65);
+	--direach-code-background: #f2f2f2;
+	--direach-table-heading: rgba(0, 0, 0, 0.025);
+}
+
 html {
 	-webkit-text-size-adjust: 100%;
 	-ms-text-size-adjust:     100%;
@@ -32,9 +53,9 @@ button,
 input,
 select,
 textarea {
-	color: rgb(27, 27, 27);
+	color: var(--direach-text);
 	/* Atkinson Hyperlegible Next: designed by the Braille Institute so that easily
-	   confused characters (I l 1, O 0, b d p q) are distinct. Loaded from fonts.css. */
+	   confused characters (I l 1, O 0, b d p q) are distinct. Declared in theme.json. */
 	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
  	font-size: 112.5%;
  	line-height: 1.6;
@@ -46,10 +67,10 @@ textarea {
 	div#page {
 		padding-left: 16px;
 		padding-right: 16px;
-		background-color: rgb(251, 251, 251);
+		background-color: var(--direach-page);
 	}
 	body {
-		background-color: rgb(230,230,230);
+		background-color: var(--direach-surround);
 	}
 	/* widgets */
 .widget-area .front-widgets {
@@ -109,8 +130,8 @@ div#page {
 	   (This used to be 94ex, but Atkinson's tall x-height would make that much wider.) */
 	max-width: calc(34.5em + 140px);
 	margin: 22px auto 0 auto;
-	background-color: rgb(251, 251, 251);
-	box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+	background-color: var(--direach-page);
+	box-shadow: 0 0 5px var(--direach-shadow);
 	padding-top: 32px;
     padding-bottom: 32px;
     padding-left: 70px;
@@ -133,7 +154,7 @@ p.site-description {
 	font-size: 1rem;
 	margin-top: 0px;
 	margin-bottom: 0px;
-	color: rgb(90, 90, 90);
+	color: var(--direach-text-muted);
 }
 div.site-branding img {
 	float: left;
@@ -151,7 +172,7 @@ nav.main-navigation {
 	list-style: none;
 	margin: 0;
 	padding-left: 0;
-	background-color: rgb(251, 251, 251);
+	background-color: var(--direach-page);
 }
 	
 nav.main-navigation ul li {
@@ -231,10 +252,20 @@ p, li, figcaption {
 /* Links are underlined so that colour isn't the only thing marking them out
    (WCAG 1.4.1). A thin underline, set below the descenders, keeps text readable. */
 a {
-	color: rgb(65, 110, 210);
+	color: var(--direach-link);
 	text-decoration: underline;
 	text-decoration-thickness: 0.06em;
 	text-underline-offset: 0.18em;
+}
+
+a:visited {
+	color: var(--direach-link-visited);
+}
+
+a:hover,
+a:focus,
+a:active {
+	color: var(--direach-link-hover);
 }
 
 a:hover {
@@ -242,7 +273,7 @@ a:hover {
 }
 
 a:focus-visible {
-	outline: 2px solid rgb(65, 110, 210);
+	outline: 2px solid var(--direach-link);
 	outline-offset: 2px;
 	border-radius: 2px;
 }
@@ -291,11 +322,11 @@ table td, table th {
 	padding-bottom: 0.2em;
 	padding-left: 0.4em;
 	padding-right: 0.4em;
-	border: 1px solid rgb(216, 216, 216);
+	border: 1px solid var(--direach-border);
 }
 
 table th {
-	background-color: rgba(0, 0, 0, 0.025);
+	background-color: var(--direach-table-heading);
 }
 
 /* Lists */
@@ -323,8 +354,8 @@ li > ol {
 blockquote, q {
 	padding-left: 1.5em;
 	quotes: "" "";
-	border-left: 3px solid rgba(0, 0, 0, 0.1);
-	color: rgba(0, 0, 0, 0.65);
+	border-left: 3px solid var(--direach-quote-border);
+	color: var(--direach-quote-text);
 	margin-left: 0;
 	margin-right: 0.5em;
 	/* upright: long runs of italic are harder to read; the border marks the quote */
@@ -373,7 +404,7 @@ figure.alignnone
 }
 
 .wp-caption-text {
-	color: rgb(80, 80, 80);
+	color: var(--direach-caption);
 	line-height: 1.4;
 }
 
@@ -401,7 +432,7 @@ pre {
 
 
 pre {
-	background: #f2f2f2;
+	background: var(--direach-code-background);
 	line-height: 1.6;
 	margin-bottom: 1.6em;
 	max-width: 100%;
@@ -464,14 +495,14 @@ div#comments {
 /* separation marker if we have more than one post */
 
 body.hfeed article {
-	border-bottom: 1px solid rgb(216, 216, 216);
+	border-bottom: 1px solid var(--direach-border);
 	padding-bottom: 1em;
 }
 
 /* more separation markers */
 
 div.site-info {
-	border-top: 1px solid rgb(216, 216, 216);
+	border-top: 1px solid var(--direach-border);
 	padding-top: 1em;
 	margin-top: 1em;
 }
@@ -502,9 +533,107 @@ input[type="submit"] {
 
 .widget-area span.post-date {
 	margin-left: 0.5em;
-	color: rgb(90, 90, 90);
+	color: var(--direach-text-muted);
 }
 
 span.edit-link {
 	margin-left: 0.5em;
 	}
+
+/* Dark mode
+--------------------------------------------------------------
+   Follows the reader's system setting. Off-white text on a dark grey page rather than
+   pure white on black, which is harsher and makes text appear to glow. */
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--direach-text: rgb(226, 226, 226);
+		--direach-text-muted: rgb(170, 170, 170);
+		--direach-caption: rgb(180, 180, 180);
+		--direach-page: rgb(30, 31, 33);
+		--direach-surround: rgb(18, 19, 20);
+		--direach-shadow: rgba(0, 0, 0, 0.8);
+		--direach-link: rgb(140, 175, 255);
+		--direach-link-visited: rgb(196, 160, 255);
+		--direach-link-hover: rgb(190, 210, 255);
+		--direach-border: rgb(62, 64, 68);
+		--direach-quote-border: rgba(255, 255, 255, 0.2);
+		--direach-quote-text: rgba(255, 255, 255, 0.72);
+		--direach-code-background: rgb(40, 42, 45);
+		--direach-table-heading: rgba(255, 255, 255, 0.05);
+	}
+
+	/* The theme's palette from theme.json, so blocks that use it follow along. Set on
+	   body because WordPress prints its own :root values after this stylesheet. */
+	body {
+		--wp--preset--color--text: var(--direach-text);
+		--wp--preset--color--background: var(--direach-page);
+		--wp--preset--color--link: var(--direach-link);
+		--wp--preset--color--muted: var(--direach-text-muted);
+	}
+
+	/* Light text on a dark background looks heavier than dark on light, so use a
+	   slightly lighter weight (Atkinson Hyperlegible Next is a variable font). */
+	body {
+		font-weight: 370;
+	}
+
+	/* WordPress's own custom background setting would otherwise keep the light colour */
+	body.custom-background {
+		background-color: var(--direach-surround);
+	}
+
+	/* Blocks given a light background colour in the editor keep dark text,
+	   unless they use the theme's own background colour, which turns dark too. */
+	.has-background:not(.has-text-color):not(.has-background-background-color) {
+		color: rgb(27, 27, 27);
+	}
+
+	.has-background:not(.has-background-background-color) a {
+		color: rgb(28, 62, 155);
+	}
+
+	/* form fields and buttons */
+	input,
+	textarea,
+	select {
+		background-color: var(--direach-code-background);
+		color: var(--direach-text);
+		border-color: var(--direach-border);
+	}
+
+	input[type="text"]:focus,
+	input[type="email"]:focus,
+	input[type="url"]:focus,
+	input[type="search"]:focus,
+	textarea:focus {
+		color: var(--direach-text);
+	}
+
+	button,
+	input[type="button"],
+	input[type="reset"],
+	input[type="submit"] {
+		background: rgb(58, 60, 64);
+		border-color: rgb(80, 82, 86);
+		box-shadow: none;
+		color: var(--direach-text);
+		text-shadow: none;
+	}
+
+	/* button blocks with no colour chosen: WordPress's default is dark grey, which
+	   disappears against a dark page */
+	.wp-block-button__link:not(.has-background) {
+		background-color: var(--direach-link);
+	}
+
+	.wp-block-button__link:not(.has-background):not(.has-text-color) {
+		color: rgb(18, 19, 20);
+	}
+
+		/* the "skip to content" link, when it appears for keyboard users */
+	.screen-reader-text:focus {
+		background-color: var(--direach-code-background);
+		color: var(--direach-link);
+	}
+}
