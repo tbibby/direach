@@ -121,9 +121,15 @@ add_action( 'widgets_init', 'direach_widgets_init' );
  * Enqueue scripts and styles.
  */
 function direach_scripts() {
-// load the normalise stylesheet first
-	wp_enqueue_style( 'normalise', get_template_directory_uri() . '/normalise.css');
-	wp_enqueue_style( 'direach-style', get_stylesheet_uri() );
+	// Use the theme's version number on stylesheet URLs, so that browsers and caches
+	// pick up new CSS when the theme is updated.
+	$direach_version = wp_get_theme( get_template() )->get( 'Version' );
+
+	// load the normalise stylesheet first
+	wp_enqueue_style( 'normalise', get_template_directory_uri() . '/normalise.css', array(), $direach_version );
+	// The Atkinson Hyperlegible fonts are declared in theme.json, and WordPress prints
+	// their @font-face rules itself, on the site and in the editor.
+	wp_enqueue_style( 'direach-style', get_stylesheet_uri(), array( 'normalise' ), $direach_version );
 //remove javascript
 	//wp_enqueue_script( 'direach-navigation', get_template_directory_uri() . '/js/navigation.js', array(), '20151215', true );
 
@@ -134,6 +140,18 @@ function direach_scripts() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'direach_scripts' );
+
+/**
+ * Preload the body text font, so text appears in Atkinson Hyperlegible straight away
+ * rather than briefly showing a fallback font first.
+ */
+function direach_preload_fonts() {
+	printf(
+		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+		esc_url( get_template_directory_uri() . '/fonts/atkinson-hyperlegible-next-normal-latin.woff2' )
+	);
+}
+add_action( 'wp_head', 'direach_preload_fonts', 1 );
 
 /**
  * Implement the Custom Header feature.
@@ -164,6 +182,10 @@ require get_template_directory() . '/inc/jetpack.php';
  * Registers an editor stylesheet for the theme.
  */
 function direach_theme_add_editor_styles() {
-    add_editor_style( 'custom-editor-style.css' );
+	// Apply the editor stylesheet in the block editor as well as the classic editor,
+	// so posts look the same while you write them as they do on the site.
+	add_theme_support( 'editor-styles' );
+	// (the fonts themselves come from theme.json)
+	add_editor_style( 'custom-editor-style.css' );
 }
-add_action( 'admin_init', 'direach_theme_add_editor_styles' );
+add_action( 'after_setup_theme', 'direach_theme_add_editor_styles' );
