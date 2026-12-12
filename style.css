@@ -377,14 +377,13 @@ article.sticky .entry-title {
 }
 
 /* spacing for tags */
-span.tags-links {
+/* Items in the post footer (categories, tags, comments link, edit link). Spaced with a
+   right margin only and kept whole, so an item that wraps onto a new line starts at the
+   left edge rather than indented. */
+.entry-footer > span {
+	display: inline-block;
 	margin-right: 1em;
-	margin-left: 1em;
 }
-
-span.comments-link {
-	margin-left: 1em;
-	}
 	
 /* Images */
 
@@ -455,10 +454,6 @@ pre code,
 pre kbd,
 pre samp {
 	font-size: 1em;
-}
-
-.comments-link {
-	margin-right: 1em;
 }
 
 /* Secondary text: 16px, never smaller. These used to be 80%, which compounded to 64%
@@ -537,7 +532,7 @@ input[type="submit"] {
 }
 
 span.edit-link {
-	margin-left: 0.5em;
+	margin-right: 0.5em;
 	}
 
 /* Dark mode
